@@ -8,19 +8,26 @@
     --ticket-text: #000;
 }
 
+/* CONFIGURACIÓN BASE (RESET) */
+* { 
+    box-sizing: border-box; /* Vital para que los inputs no se salgan del contenedor */
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
     margin: 0;
+    padding: 20px; /* Margen externo para móviles */
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start; /* Evita centrado forzado que corta contenido en móviles */
     min-height: 100vh;
 }
 
 .app-container {
     display: flex;
+    flex-wrap: wrap; /* CLAVE: Permite que los paneles bajen en móvil */
     background-color: var(--panel-bg);
     padding: 20px;
     border-radius: 10px;
@@ -33,69 +40,120 @@ body {
 /* PANELES */
 .control-panel, .preview-panel {
     flex: 1;
+    min-width: 300px; /* Si la pantalla mide menos de 300px, el panel baja */
 }
 
-h2, h3 { margin-top: 0; border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; }
+h2, h3 { 
+    margin-top: 0; 
+    border-bottom: 2px solid var(--accent-color); 
+    padding-bottom: 10px;
+    font-size: 1.3rem; 
+}
 
 /* FORMULARIO */
 .form-group { margin-bottom: 15px; }
-.form-row { display: flex; gap: 15px; }
-.form-row .form-group { flex: 1; }
+
+.form-row { 
+    display: flex; 
+    gap: 15px;
+    flex-wrap: wrap; /* En pantallas muy pequeñas, "Importe" y "Pago" bajan */
+}
+
+.form-row .form-group { 
+    flex: 1; 
+    min-width: 140px; /* Ancho mínimo antes de bajar de línea */
+}
 
 label { display: block; margin-bottom: 5px; font-size: 0.9em; color: #aaa; }
+
 input, select {
     width: 100%;
-    padding: 10px;
+    padding: 12px; /* Área táctil más grande */
     background: #3d3d3d;
     border: 1px solid #555;
     color: #fff;
     border-radius: 5px;
-    font-size: 1em;
+    font-size: 16px; /* Evita que iPhone haga zoom al escribir */
 }
 input:focus { outline: 2px solid var(--accent-color); }
 
 /* BOTONES */
-.actions { display: flex; gap: 10px; margin-top: 20px; }
+.actions { 
+    display: flex; 
+    gap: 15px; 
+    margin-top: 25px;
+    flex-direction: column; /* Móvil primero: botones apilados */
+}
+
+/* Media Query: En pantallas grandes, botones en fila */
+@media (min-width: 600px) {
+    .actions { flex-direction: row; }
+}
+
 button {
-    flex: 1;
-    padding: 12px;
+    padding: 14px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
+    font-size: 1rem;
     transition: 0.2s;
+    display: flex;           /* Para centrar íconos */
+    align-items: center;
+    justify-content: center;
 }
+
+button i {
+    margin-right: 8px; /* Separación del ícono FontAwesome */
+}
+
 .btn-primary { background-color: var(--accent-color); color: white; }
 .btn-primary:hover { background-color: #45a049; }
+.btn-primary:active { transform: scale(0.98); } /* Efecto de click */
+
 .btn-secondary { background-color: #555; color: white; }
 .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* TICKET VISUAL */
 .ticket-wrapper {
     background: #555;
-    padding: 20px;
+    padding: 15px;
     border-radius: 5px;
     display: flex;
     justify-content: center;
+    overflow-x: auto; /* Permite scroll horizontal si el ticket es muy ancho */
 }
 
 .thermal-ticket {
     background-color: var(--ticket-bg);
     color: var(--ticket-text);
     font-family: 'Courier Prime', 'Courier New', monospace;
-    font-size: 13px; /* Tamaño real aprox ticket */
+    font-size: 13px;
     padding: 15px;
-    width: 320px; /* Ancho estándar 80mm visual */
-    white-space: pre-wrap; /* Mantiene el formato del texto */
+    
+    /* Adaptabilidad Móvil */
+    width: 100%; 
+    max-width: 320px; /* Ancho máximo de papel 80mm */
+    min-width: 280px; /* Ancho mínimo seguro */
+    
+    white-space: pre-wrap; /* Respeta los saltos de línea */
+    word-wrap: break-word; /* Evita que palabras largas rompan el diseño */
     box-shadow: 0 0 10px rgba(0,0,0,0.2);
-    border-top: 1px dashed #ccc; /* Simula corte */
+    border-top: 1px dashed #ccc;
     border-bottom: 1px dashed #ccc;
     line-height: 1.2;
 }
 
 .status {
-    margin-top: 10px;
+    margin-top: 15px;
     font-size: 0.9em;
     text-align: center;
     min-height: 20px;
+    font-weight: bold;
+}
+
+/* AJUSTES EXTRA PARA CELULARES MUY PEQUEÑOS */
+@media (max-width: 400px) {
+    .app-container { padding: 15px; }
+    .thermal-ticket { font-size: 11px; width: 100%; } /* Ticket un poco más pequeño */
 }
